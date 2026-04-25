@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Tony Martinez — daily AI intelligence for the modern law firm. Curated every morning for legal operations, program management, and firm leaders." />
+    <meta property="og:title" content="Tony Martinez — AI news for law firms" />
+    <meta property="og:description" content="Signal over noise. A daily read on how AI is reshaping legal work." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Tony Martinez — AI news for law firms</title>
+  </head>
+  <body>
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="brand" href="/">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5B8CFF" /><stop offset=".5" stop-color="#B06BFF" /><stop offset="1" stop-color="#FF6BCB" /></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#g)" /><path d="M10 21V11h3.2l2.8 6.4L18.8 11H22v10h-2.3v-6.3L17 21h-2l-2.7-6.3V21z" fill="#fff" /></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-site-name>Tony Martinez</span>
+          <span class="brand-sub" data-site-title>Director of Program Management</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#today">Today</a>
+        <a href="#archive">Archive</a>
+        <a href="#subscribe" class="btn btn-ghost">Subscribe</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span id="updated-at">Updated daily · 6:00 AM ET</span>
+        </div>
+        <h1 class="headline">
+          AI, law firms, and the<br />
+          <span class="gradient-text">future of legal work —</span><br />
+          decoded every morning.
+        </h1>
+        <p class="deck" data-site-tagline>
+          Signal over noise — daily AI intelligence for the modern law firm.
+        </p>
+        <div class="hero-cta">
+          <a href="#subscribe" class="btn btn-primary">Get the morning brief</a>
+          <a href="#today" class="btn btn-quiet">Read today's issue →</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong id="stat-issues">—</strong><span>issues published</span></div>
+          <div><strong id="stat-stories">—</strong><span>stories curated</span></div>
+          <div><strong>5 min</strong><span>average read</span></div>
+        </div>
+      </section>
+
+      <section id="today" class="section">
+        <div class="section-head">
+          <h2>Today's brief</h2>
+          <span id="today-date" class="section-date"></span>
+        </div>
+        <article id="today-issue" class="issue-card">
+          <div class="skeleton sk-1"></div>
+          <div class="skeleton sk-2"></div>
+          <div class="skeleton sk-3"></div>
+        </article>
+      </section>
+
+      <section id="subscribe" class="section subscribe">
+        <div class="subscribe-card">
+          <div class="subscribe-copy">
+            <h2>Start your day with the signal.</h2>
+            <p>
+              Every weekday morning, a tight, opinionated read on how AI is changing
+              the practice of law — written for partners, COOs, directors of legal ops,
+              and program leaders. Free. No fluff. Unsubscribe anytime.
+            </p>
+            <ul class="bullets">
+              <li>Top stories, ranked by impact to firm operations</li>
+              <li>Vendor moves, regulator action, and real client wins</li>
+              <li>A one-line "so what" for every story</li>
+            </ul>
+          </div>
+          <form id="subscribe-form" class="subscribe-form" novalidate>
+            <label for="email">Email address</label>
+            <div class="field-row">
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@firm.com" />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <label for="firm" class="optional">Firm (optional)</label>
+            <input id="firm" name="firm" type="text" autocomplete="organization" placeholder="Your firm" />
+            <p id="subscribe-msg" class="form-msg" role="status" aria-live="polite"></p>
+            <p class="fine-print">
+              By subscribing you agree to receive the daily brief from Tony Martinez.
+              We don't share your address. One click unsubscribe.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <section id="archive" class="section">
+        <div class="section-head">
+          <h2>Archive</h2>
+          <span class="section-date">Past briefs</span>
+        </div>
+        <div id="archive-list" class="archive-list">
+          <div class="skeleton sk-1"></div>
+          <div class="skeleton sk-2"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div class="brand-name" data-site-name>Tony Martinez</div>
+          <div class="brand-sub" data-site-title>Director of Program Management</div>
+        </div>
+        <div class="footer-meta">
+          <span id="copyright">© <span id="year"></span> Tony Martinez.</span>
+          <span>Built for law firms that move.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

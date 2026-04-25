@@ -1,0 +1,26 @@
+{
+  "name": "legalnewsapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tony Martinez — daily AI news for law firms.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site — nothing to build.'",
+    "test:fetch": "node --env-file=.env scripts/run-fetch.js",
+    "test:release": "node --env-file=.env scripts/run-release.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^3.0.0",
+    "resend": "^4.0.0",
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^18.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+.netlify/
+.env
+.env.*
+!.env.example
+.DS_Store
+dist/
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+coverage/
