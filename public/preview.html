@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Preview — what the first issue will look like</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .preview-banner {
+        position: sticky; top: 0; z-index: 30;
+        background: linear-gradient(120deg, #5b8cff, #b06bff, #ff6bcb);
+        color: #fff; padding: 10px 16px; text-align: center;
+        font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+      }
+      .preview-banner a { color: #fff; text-decoration: underline; }
+      .tab-row {
+        max-width: 1160px; margin: 24px auto 0; padding: 0 24px;
+        display: flex; gap: 8px; flex-wrap: wrap;
+      }
+      .tab-btn {
+        font: 600 14px/1 "Inter", sans-serif;
+        padding: 10px 16px; border-radius: 999px;
+        border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+        cursor: pointer; transition: all 0.15s ease;
+      }
+      .tab-btn[aria-selected="true"] {
+        background: linear-gradient(120deg, #5b8cff, #b06bff);
+        color: #fff; border-color: transparent;
+      }
+      .tab-panel { display: none; }
+      .tab-panel[data-active="true"] { display: block; }
+
+      .email-canvas {
+        max-width: 1160px; margin: 0 auto; padding: 24px;
+      }
+      .email-frame {
+        background: #fbfaff;
+        border: 1px solid var(--line); border-radius: 18px;
+        padding: 24px; box-shadow: var(--shadow-md);
+      }
+      .email-meta {
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 13px; color: var(--ink-3); padding: 0 4px 14px;
+      }
+      .email-meta strong { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div class="preview-banner">
+      Preview · sample content · this is what the first published issue will render as.
+      <a href="/">Back to site</a>
+    </div>
+
+    <div class="tab-row" role="tablist">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="site">Site view</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="review">Editor review email</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="subscriber">Subscriber email</button>
+    </div>
+
+    <!-- ============ SITE VIEW ============ -->
+    <main class="tab-panel" data-tab="site" data-active="true">
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>Updated daily · 6:00 AM ET</span>
+        </div>
+        <h1 class="headline">
+          AI, law firms, and the<br />
+          <span class="gradient-text">future of legal work —</span><br />
+          decoded every morning.
+        </h1>
+        <p class="deck">Signal over noise — daily AI intelligence for the modern law firm.</p>
+        <div class="hero-meta">
+          <div><strong>1</strong><span>issue published</span></div>
+          <div><strong>6</strong><span>stories curated</span></div>
+          <div><strong>5 min</strong><span>average read</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Today's brief</h2>
+          <span class="section-date" id="today-date"></span>
+        </div>
+        <article class="issue-card" id="issue-card"></article>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Archive</h2>
+          <span class="section-date">Past briefs</span>
+        </div>
+        <div class="archive-list" id="archive-list"></div>
+      </section>
+    </main>
+
+    <!-- ============ REVIEW EMAIL ============ -->
+    <div class="tab-panel" data-tab="review">
+      <div class="email-canvas">
+        <div class="email-meta">
+          <span>From: <strong>Tony Martinez &lt;news@yourdomain.com&gt;</strong></span>
+          <span>To: <strong>tony@example.com</strong></span>
+          <span>Subject: <strong id="review-subject"></strong></span>
+        </div>
+        <div class="email-frame" id="review-email"></div>
+      </div>
+    </div>
+
+    <!-- ============ SUBSCRIBER EMAIL ============ -->
+    <div class="tab-panel" data-tab="subscriber">
+      <div class="email-canvas">
+        <div class="email-meta">
+          <span>From: <strong>Tony Martinez &lt;news@yourdomain.com&gt;</strong></span>
+          <span>To: <strong>subscriber@firm.com</strong></span>
+          <span>Subject: <strong id="sub-subject"></strong></span>
+        </div>
+        <div class="email-frame" id="subscriber-email"></div>
+      </div>
+    </div>
+
+    <script>
+      const SAMPLE_ISSUE = {
+        date: new Date().toISOString().slice(0, 10),
+        title: "Harvey lands a marquee firm; the EU AI Act bites Big Law",
+        lede: "Six things every firm leader should know before the partner meeting today.",
+        closing:
+          "Theme of the week: AI procurement is moving from the innovation team to the GC and CFO. If your firm's intake process still treats it like a pilot, you are now late.",
+        stories: [
+          {
+            title: "Top-50 firm rolls out Harvey to every fee earner",
+            summary:
+              "Following a six-month pilot with corporate and litigation, the firm signed a global enterprise agreement covering ~2,400 lawyers. Practice leads will own use-case rollouts; finance and risk co-own measurement.",
+            soWhat:
+              "When a peer firm goes wall-to-wall, your matter pricing committee will get questions within the week. Have a one-pager ready.",
+            category: "Adoption",
+            url: "#",
+            sourceName: "Sample source",
+          },
+          {
+            title: "EU AI Act enforcement begins for high-risk legal use",
+            summary:
+              "The first wave of obligations under the EU AI Act is now active for high-risk systems, including certain legal-decision-support tools. Documentation, human oversight, and post-market monitoring are required.",
+            soWhat:
+              "Expect EU client GCs to send vendor questionnaires this quarter. Inventory every AI tool that touches an EU matter and pre-stage answers.",
+            category: "Regulation",
+            url: "#",
+            sourceName: "Sample source",
+          },
+          {
+            title: "Federal judge sanctions firm for unverified GenAI brief",
+            summary:
+              "A US district court issued sanctions after a brief contained two fabricated citations traced to an unsupervised GenAI workflow. The opinion details what reasonable verification looks like.",
+            soWhat:
+              "Update your model use policy this week. The opinion is a ready-made training artifact for associate CLE.",
+            category: "Litigation",
+            url: "#",
+            sourceName: "Sample source",
+          },
+          {
+            title: "Big Four launch fixed-fee AI-led contract review",
+            summary:
+              "A Big Four firm announced a productized contract review service priced per document, undercutting typical Am Law rates by an order of magnitude. Claims human-in-the-loop on every output.",
+            soWhat:
+              "Pricing pressure on commodity work just got real. Decide which work you defend on quality and which you cede on cost.",
+            category: "Vendor",
+            url: "#",
+            sourceName: "Sample source",
+          },
+          {
+            title: "ABA opens comments on duty of competence with AI",
+            summary:
+              "Draft guidance clarifies how the duty of technological competence applies to generative AI, including supervision of nonlawyer assistants and disclosure to clients in certain matters.",
+            soWhat:
+              "Your engagement letters and outside counsel guidelines likely need a clause review before the next renewal cycle.",
+            category: "Regulation",
+            url: "#",
+            sourceName: "Sample source",
+          },
+          {
+            title: "iManage and NetDocuments both ship native LLM features",
+            summary:
+              "Two of the dominant DMS platforms shipped grounded answer features that retrieve from firm content. Both gate by ethical wall and matter security.",
+            soWhat:
+              "If your DMS is in the upgrade window, this changes the build-vs-buy math for internal RAG. Reopen the procurement memo.",
+            category: "Operations",
+            url: "#",
+            sourceName: "Sample source",
+          },
+        ],
+      };
+
+      const SITE = {
+        name: "Tony Martinez",
+        title: "Director of Program Management",
+        url: "#",
+      };
+
+      const ARCHIVE = [
+        { date: addDays(-1), title: "When clients audit your AI stack", lede: "Three GC questionnaires that landed this week, and how to answer them." },
+        { date: addDays(-2), title: "The quiet rise of agentic intake", lede: "Why the next bottleneck is conflicts, not drafting." },
+        { date: addDays(-3), title: "Pricing AI-augmented work", lede: "Five models firms are testing — and which ones don't survive contact with procurement." },
+      ];
+
+      function addDays(n) {
+        const d = new Date();
+        d.setDate(d.getDate() + n);
+        return d.toISOString().slice(0, 10);
+      }
+      function fmtDate(iso) {
+        return new Date(iso).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+      }
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // ---- Site card ----
+      function renderSiteCard(issue) {
+        document.getElementById("today-date").textContent = fmtDate(issue.date);
+        const stories = issue.stories
+          .map(
+            (s, i) => `
+            <li class="story">
+              <div class="story-num">${String(i + 1).padStart(2, "0")}</div>
+              <div class="story-body">
+                <h3>${esc(s.title)}</h3>
+                <p>${esc(s.summary)}</p>
+                ${s.soWhat ? `<div class="story-sowhat"><strong>So what:</strong> ${esc(s.soWhat)}</div>` : ""}
+                <div class="story-meta">
+                  ${s.category ? `<span class="tag">${esc(s.category)}</span>` : ""}
+                  ${s.sourceName ? `<span>${esc(s.sourceName)}</span>` : ""}
+                  ${s.url ? `<a href="${s.url}">Read source &rarr;</a>` : ""}
+                </div>
+              </div>
+            </li>`
+          )
+          .join("");
+        document.getElementById("issue-card").innerHTML = `
+          <h3 class="issue-title">${esc(issue.title)}</h3>
+          ${issue.lede ? `<p class="issue-lede">${esc(issue.lede)}</p>` : ""}
+          <ul class="story-list">${stories}</ul>`;
+        document.getElementById("archive-list").innerHTML = ARCHIVE.map(
+          (a) => `
+          <a class="archive-item" href="#">
+            <div class="archive-date">${fmtDate(a.date)}</div>
+            <div class="archive-title">${esc(a.title)}</div>
+            <p class="archive-summary">${esc(a.lede)}</p>
+          </a>`
+        ).join("");
+      }
+
+      // ---- Email rendering (mirrors templates.js) ----
+      const C = {
+        ink: "#0f0b24", ink2: "#2a2748", ink3: "#5d5a7a", muted: "#8a87a6",
+        bg: "#fbfaff", surface: "#ffffff", surface2: "#f5f3ff",
+        line: "#e7e3f3",
+        b1: "#5b8cff", b2: "#b06bff", b3: "#ff6bcb",
+      };
+
+      function emailStory(s, i) {
+        const num = String(i + 1).padStart(2, "0");
+        const tag = s.category
+          ? `<span style="display:inline-block;background:#eef2ff;color:#2b5cff;font-size:11px;font-weight:600;border-radius:999px;padding:2px 10px;margin-right:6px;">${esc(s.category)}</span>` : "";
+        const so = s.soWhat
+          ? `<div style="margin-top:10px;padding:10px 12px;background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.b2};border-radius:8px;font-size:13px;color:${C.ink3};">
+              <strong style="color:${C.ink2};">So what:</strong> ${esc(s.soWhat)}
+            </div>` : "";
+        return `
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;background:${C.surface2};border:1px solid ${C.line};border-radius:14px;">
+            <tr><td style="padding:18px;">
+              <div style="font-family:Georgia,serif;font-weight:700;font-size:14px;color:${C.b2};letter-spacing:0.04em;margin-bottom:6px;">${num}</div>
+              <div style="font-size:17px;font-weight:600;color:${C.ink};line-height:1.3;margin-bottom:6px;">${esc(s.title)}</div>
+              <div style="font-size:14px;color:${C.ink2};line-height:1.55;margin-bottom:10px;">${esc(s.summary)}</div>
+              ${so}
+              <div style="margin-top:12px;font-size:12px;color:${C.muted};">
+                ${tag}${s.sourceName ? esc(s.sourceName) + " &middot; " : ""}<a href="${s.url || "#"}" style="color:#2b5cff;font-weight:600;text-decoration:none;">Read source &rarr;</a>
+              </div>
+            </td></tr>
+          </table>`;
+      }
+
+      function renderEmail({ issue, isReview }) {
+        const banner = isReview ? `
+          <div style="background:linear-gradient(120deg,${C.b1},${C.b2});color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:20px;">
+            <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.85;">Editor preview · not yet sent to subscribers</div>
+            <div style="font-size:18px;font-weight:600;margin-top:6px;line-height:1.3;">Review today's brief, then release it to your list.</div>
+            <div style="margin-top:14px;">
+              <a href="#" style="display:inline-block;background:#fff;color:${C.ink};font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;text-decoration:none;margin-right:6px;">Release to subscribers &rarr;</a>
+              <a href="#" style="color:#fff;font-weight:500;font-size:13px;padding:12px 14px;text-decoration:none;opacity:0.9;">Skip today</a>
+            </div>
+          </div>` : "";
+
+        const closing = issue.closing ? `
+          <div style="margin-top:18px;padding:16px 18px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;font-size:14px;color:#7c2d12;">
+            ${esc(issue.closing)}
+          </div>` : "";
+
+        const footer = isReview
+          ? `<div style="font-size:12px;color:${C.muted};border-top:1px solid ${C.line};margin-top:24px;padding-top:16px;">This is a private editor preview. Use the buttons above to release or skip today's issue.</div>`
+          : `<div style="font-size:12px;color:${C.muted};border-top:1px solid ${C.line};margin-top:24px;padding-top:16px;">
+              You're receiving this because you subscribed at <a href="#" style="color:${C.muted};">tonymartinez.example.com</a>.<br/>
+              <a href="#" style="color:${C.muted};">Unsubscribe</a> &middot; ${esc(SITE.name)}, ${esc(SITE.title)}
+            </div>`;
+
+        return `
+          <div style="max-width:640px;margin:0 auto;background:${C.surface};border:1px solid ${C.line};border-radius:18px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:${C.ink};">
+            <div style="height:6px;background:linear-gradient(120deg,${C.b1},${C.b2},${C.b3});"></div>
+            <div style="padding:26px 28px 28px;">
+              <div style="font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-0.01em;color:${C.ink};">${esc(SITE.name)}</div>
+              <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:${C.muted};margin:2px 0 18px;">${esc(SITE.title)}</div>
+              ${banner}
+              <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:${C.muted};">${esc(fmtDate(issue.date))}</div>
+              <h1 style="font-family:Georgia,serif;font-size:28px;font-weight:700;letter-spacing:-0.02em;color:${C.ink};margin:6px 0 8px;line-height:1.15;">${esc(issue.title)}</h1>
+              <p style="font-size:16px;color:${C.ink2};margin:0 0 22px;line-height:1.55;">${esc(issue.lede)}</p>
+              ${issue.stories.map((s, i) => emailStory(s, i)).join("")}
+              ${closing}
+              <div style="margin-top:22px;font-size:13px;color:${C.ink3};">
+                — ${esc(SITE.name)}<br/>
+                <span style="color:${C.muted};">${esc(SITE.title)}</span>
+              </div>
+              ${footer}
+            </div>
+          </div>`;
+      }
+
+      // ---- Tabs ----
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.setAttribute("data-active", String(p.dataset.tab === target)));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // ---- Boot ----
+      renderSiteCard(SAMPLE_ISSUE);
+      const subj = `${SAMPLE_ISSUE.title} — ${SAMPLE_ISSUE.date}`;
+      document.getElementById("review-subject").textContent = `[Review] ${subj}`;
+      document.getElementById("sub-subject").textContent = subj;
+      document.getElementById("review-email").innerHTML = renderEmail({ issue: SAMPLE_ISSUE, isReview: true });
+      document.getElementById("subscriber-email").innerHTML = renderEmail({ issue: SAMPLE_ISSUE, isReview: false });
+    </script>
+  </body>
+</html>
