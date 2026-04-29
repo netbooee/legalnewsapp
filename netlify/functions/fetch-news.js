@@ -74,6 +74,5 @@ export default async (req) => {
 };
 
 export const config = {
-  path: "/api/fetch-news",
   schedule: "0 10 * * *",
 };
